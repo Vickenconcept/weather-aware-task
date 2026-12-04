@@ -1,0 +1,10 @@
+# Files Vercel should not upload (keeps the deployment small and secret-free).
+.venv
+frontend/node_modules
+frontend/src
+db.sqlite3
+staticfiles
+.env
+.env.*
+__pycache__
+*.pyc

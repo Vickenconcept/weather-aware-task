@@ -125,6 +125,24 @@ Set `DJANGO_DEBUG=0` in production; WhiteNoise then serves the hashed static fil
 
 ## Deploying
 
+### Vercel (free Hobby plan)
+
+The repo is ready for Vercel with no build step: `vercel.json` routes every request to `api/index.py`,
+which runs Django, and the built React app in `static/frontend/` is committed.
+
+1. Push the project to GitHub (see the steps in the chat, or `git init` and push).
+2. In Vercel, click **Add New… → Project**, import the repository, and click **Deploy**.
+3. In the project's **Settings → Environment Variables**, add:
+   - `DJANGO_SECRET_KEY` — a long random string
+   - `DJANGO_DEBUG` — `0`
+4. Redeploy. The app is live at `https://<project>.vercel.app`.
+
+Notes: Vercel allows `*.vercel.app` hosts automatically. Each plan request can take up to 60 seconds
+(`maxDuration` in `vercel.json`), which covers the live APIs. Rebuild `static/frontend/` with `npm run build`
+and commit it after any frontend change.
+
+### Other hosts
+
 The app is a standard Django WSGI app with a `Procfile` and `build.sh`, so it runs on Render, Railway,
 Heroku-style platforms, or a VPS.
 
