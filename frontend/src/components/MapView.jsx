@@ -77,12 +77,11 @@ export default function MapView({ result, selectedId, onSelect, forecastHour, sh
       4,
     );
     // The OpenStreetMap volunteer tile servers block hosted apps (403 "Access blocked"),
-    // so use CARTO's basemaps, which are built from OpenStreetMap data.
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd",
+    // and CARTO now requires an API key. Esri's street map serves public tiles without one.
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
       maxZoom: 19,
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Source: Esri, HERE, Garmin, OpenStreetMap contributors',
     }).addTo(map);
     routeLayerRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
