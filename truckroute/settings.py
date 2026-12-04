@@ -28,10 +28,10 @@ DEBUG = env_bool("DJANGO_DEBUG", default=True)
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]")
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS", "")
 
-# Vercel sets the VERCEL environment variable at runtime and serves on *.vercel.app.
-if os.environ.get("VERCEL"):
-    ALLOWED_HOSTS += [".vercel.app"]
-    CSRF_TRUSTED_ORIGINS += ["https://*.vercel.app"]
+# Vercel serves every deployment (production and preview) on *.vercel.app. The
+# VERCEL env var is not reliably visible to the Python runtime, so allow the domain itself.
+ALLOWED_HOSTS += [".vercel.app"]
+CSRF_TRUSTED_ORIGINS += ["https://*.vercel.app"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
