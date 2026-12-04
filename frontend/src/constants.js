@@ -33,6 +33,13 @@ export const RISK_INTENSITY = {
   unknown: 0,
 };
 
+export const SAMPLE_TRIPS = [
+  { label: "Chicago → Indianapolis", origin: "Chicago, IL", destination: "Indianapolis, IN" },
+  { label: "Denver → Cheyenne", origin: "Denver, CO", destination: "Cheyenne, WY" },
+  { label: "Buffalo → Syracuse", origin: "Buffalo, NY", destination: "Syracuse, NY" },
+  { label: "Dallas → Houston", origin: "Dallas, TX", destination: "Houston, TX" },
+];
+
 export const FORECAST_HOURS = 48;
 export const DEFAULT_LOAD_LBS = 40000;
 export const MAX_LOAD_LBS = 150000;
