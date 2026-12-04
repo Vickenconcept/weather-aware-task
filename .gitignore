@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+
+# Node
+frontend/node_modules/
+
+# Environment and local secrets
+.env
+.env.*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Note: the built React app in static/frontend/ is intentionally NOT ignored,
+# so the app deploys without needing Node on the server.
