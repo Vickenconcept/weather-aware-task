@@ -76,9 +76,13 @@ export default function MapView({ result, selectedId, onSelect, forecastHour, sh
       [39.5, -98.35],
       4,
     );
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    // The OpenStreetMap volunteer tile servers block hosted apps (403 "Access blocked"),
+    // so use CARTO's basemaps, which are built from OpenStreetMap data.
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      subdomains: "abcd",
       maxZoom: 19,
-      attribution: "&copy; OpenStreetMap contributors",
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
     }).addTo(map);
     routeLayerRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
